@@ -1,4 +1,6 @@
 # 对象存储使用并列目录 ProjectMinio（独占宿主机 9000/9001），本 compose 不再包含 minio 服务。
+name: soulking
+
 services:
   app:
     build: .
@@ -6,7 +8,7 @@ services:
     env_file:
       - .env
     ports:
-      - "8000:8000"
+      - "${APP_PORT:-39051}:8000"
     volumes:
       - ./data:/data
       - ./import:/import

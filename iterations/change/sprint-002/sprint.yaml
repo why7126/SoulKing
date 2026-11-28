@@ -13,6 +13,8 @@ bugs: []
 changes:
   - tighten-soulking-sprint-capacity-governance
   - update-ai-usage-manual-map-refresh
+  - standardize-host-ports-39051-39099
+  - use-soulking-compose-project-name
 scope_estimates:
   - id: tighten-soulking-sprint-capacity-governance
     change: tighten-soulking-sprint-capacity-governance
@@ -27,14 +29,26 @@ scope_estimates:
     story_points: 3
     estimated_person_days: 3
     rationale: 固化 AI Usage manual map 与 snapshot 刷新流程，涉及脚本帮助、Sprint archive/exps 命令说明、Fact Sheet 复查路径和聚焦测试；不修改 SoulKing 产品运行时代码。
-estimated_story_points: 6
-estimated_person_days: 5
-capacity_usage: 0.1667
-fix_buffer_person_days: 25
-fix_buffer_ratio: 0.8333
+  - id: standardize-host-ports-39051-39099
+    change: standardize-host-ports-39051-39099
+    size: S
+    story_points: 1
+    estimated_person_days: 1
+    rationale: 统一本仓库宿主机端口映射、示例与部署文档；不修改容器内部及外部 ProjectMinio 端口。
+  - id: use-soulking-compose-project-name
+    change: use-soulking-compose-project-name
+    size: XS
+    story_points: 1
+    estimated_person_days: 0.5
+    rationale: 统一根目录和部署矩阵 Compose 项目名，使容器归入 soulking 分组；不改变数据与端口。
+estimated_story_points: 8
+estimated_person_days: 6.5
+capacity_usage: 0.2167
+fix_buffer_person_days: 23.5
+fix_buffer_ratio: 0.7833
 capacity_gate:
   capacity_person_days: 30
-  estimated_person_days: 5
-  capacity_usage: 0.1667
+  estimated_person_days: 6.5
+  capacity_usage: 0.2167
   result: pass
-  note: 容量门禁通过：估算 5/30 人天，占用 16.67%，fix 缓冲 25 人天 / 83.33%。
+  note: 容量门禁通过：估算 6.5/30 人天，占用 21.67%，fix 缓冲 23.5 人天 / 78.33%。

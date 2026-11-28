@@ -2,7 +2,7 @@
 purpose: 部署说明
 content: ProjectSoulKing 本地启动、Docker Compose、环境变量和端口约束
 created_at: 2026-07-15 00:00:00
-updated_at: 2026-08-21 22:50:52
+updated_at: 2026-10-08 00:00:00
 ---
 
 # 部署说明
@@ -53,19 +53,24 @@ bash deploy/scripts/up.sh local sqlite-minio-external
 
 访问：
 
-- 前台：`http://localhost:8000/`
-- 后台：`http://localhost:8000/admin`
-- 登录：`http://localhost:8000/login`
-- API 文档：`http://localhost:8000/docs`
+- 前台：`http://localhost:39051/`
+- 后台：`http://localhost:39051/admin`
+- 登录：`http://localhost:39051/login`
+- API 文档：`http://localhost:39051/docs`
 
 ## 端口
 
 | 服务 | 默认端口 | 来源 |
 |---|---:|---|
-| FastAPI app | 8000 | 本仓库 `docker-compose.yml` |
-| MinIO API | 9000 | `../ProjectMinio` |
-| MinIO Console | 9001 | `../ProjectMinio` |
-| 产品手册预览 | 3001 | `deploy/*/compose*.yml` 的 `docs-site` profile |
+| FastAPI app | 39051 | 本仓库 `docker-compose.yml` |
+| 托管 MinIO API | 39052 | `deploy/local/compose.yml` 的 `self-hosted-storage` profile |
+| 托管 MinIO Console | 39053 | `deploy/local/compose.yml` 的 `self-hosted-storage` profile |
+| 外部 MinIO API / Console | 由外部服务决定，当前示例为 9000/9001 | `../ProjectMinio` |
+| 产品手册预览 | 39054 | `deploy/*/compose*.yml` 的 `docs-site` profile |
+
+以上 39051～39054 是本仓库对宿主机发布的默认端口。容器内部仍使用 app 8000、MinIO 9000/9001 和文档预览 3000；并列 `../ProjectMinio` 的端口由其自身仓库管理。已有 `deploy/local/*.env`、`deploy/prod/*.env` 或根目录 `.env` 不会随示例自动更新，切换前需将对应 `APP_PORT`、`HOST_PORT_*` 和托管 MinIO 的 `S3_PUBLIC_ENDPOINT_URL` 改为新端口，并检查占用情况。回滚时恢复旧 env/Compose 配置并重启服务，无需迁移数据。
+
+根目录 Compose 与部署矩阵均默认使用 `soulking` 项目名，Docker Desktop 中的本仓库容器归入 `soulking` 分组。历史 `projectsoulking` 分组下的应用容器需先停用，再用当前 Compose 启动；数据目录仍使用原有宿主机挂载。
 
 ## 关键环境变量
 
@@ -144,4 +149,4 @@ bash deploy/scripts/up.sh local sqlite-minio-external
 bash deploy/scripts/up.sh prod sqlite-minio-external
 ```
 
-访问 `http://localhost:3001` 检查站点源目录是否挂载成功。若需要对接 Mintlify 云端或静态 CDN，应以 `mintlify/` 为公开源目录，以 `releases/<version>/usage-docs/manifest.json` 为版本事实源。
+访问 `http://localhost:39054` 检查站点源目录是否挂载成功。若需要对接 Mintlify 云端或静态 CDN，应以 `mintlify/` 为公开源目录，以 `releases/<version>/usage-docs/manifest.json` 为版本事实源。

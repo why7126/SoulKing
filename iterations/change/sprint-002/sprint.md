@@ -1,7 +1,7 @@
 ---
-note: workflow-sync — workflow-sync 自动同步 — 2/2 Change archived；0 applied；Sprint `planning`
+note: workflow-sync — workflow-sync 自动同步 — 4/4 Change archived；0 applied；Sprint `planning`
 created_at: 2026-08-27 08:54:38
-updated_at: 2026-08-31 10:18:42
+updated_at: 2026-10-08 19:07:56
 ---
 
 # sprint-002 Sprint 容量治理加固
@@ -15,6 +15,8 @@ Sprint 目标编号列表：
 - `REQ-0018-ai-usage-manual-map-refresh`
 - `tighten-soulking-sprint-capacity-governance`
 - `update-ai-usage-manual-map-refresh`
+- `standardize-host-ports-39051-39099`
+- `use-soulking-compose-project-name`
 
 ## 2. Scope
 
@@ -22,6 +24,8 @@ Sprint 目标编号列表：
 |---|---|---|---|---:|---|
 | REQ | REQ-0018-ai-usage-manual-map-refresh | 固化 AI Usage 手动映射与刷新流程 | done | 3 人天 | archived `update-ai-usage-manual-map-refresh`（2026-08-31 09:18:00） |
 | Change | tighten-soulking-sprint-capacity-governance | tighten soulking sprint capacity governance | archived | 2 人天 | archived `tighten-soulking-sprint-capacity-governance`（2026-08-27 09:23:32） |
+| Change | standardize-host-ports-39051-39099 | standardize host ports 39051 39099 | archived | 1 人天 | archived `standardize-host-ports-39051-39099`（2026-10-08 19:07:44） |
+| Change | use-soulking-compose-project-name | use soulking compose project name | archived | 0.5 人天 | archived `use-soulking-compose-project-name`（2026-10-08 19:06:20） |
 
 <!-- workflow-sync:scope-requirements:start -->
 | 编号 | 名称 | 优先级 | 状态 | 说明 |
@@ -39,20 +43,22 @@ Sprint 目标编号列表：
 |---|---|---|---|
 | `tighten-soulking-sprint-capacity-governance` | — | archived | archived `tighten-soulking-sprint-capacity-governance`（2026-08-27 09:23:32） |
 | `update-ai-usage-manual-map-refresh` | REQ-0018-ai-usage-manual-map-refresh | archived | archived `update-ai-usage-manual-map-refresh`（2026-08-31 09:18:00） |
+| `standardize-host-ports-39051-39099` | — | archived | archived `standardize-host-ports-39051-39099`（2026-10-08 19:07:44） |
+| `use-soulking-compose-project-name` | — | archived | archived `use-soulking-compose-project-name`（2026-10-08 19:06:20） |
 <!-- workflow-sync:scope-changes:end -->
 
 REQ：`REQ-0018` 已纳入正式范围；BUG：无 已纳入正式范围，优先级高于新增体验能力；当前完成度与验收风险以 Scope 表状态、关联 Change 和 acceptance-report 为准。
 
-Change：已回填 1 个范围项关联 Change，另有 1 个纯 Change；2 archived，0 applied，0 in_progress，0 proposed。所有已纳入范围项均已关联 Change；执行开发与归档时以 Scope 表逐项状态为准。
+Change：已回填 1 个范围项关联 Change，另有 3 个纯 Change；4 archived，0 applied，0 in_progress，0 proposed。所有已纳入范围项均已关联 Change；执行开发与归档时以 Scope 表逐项状态为准。
 
 ## 3. 工作量与容量
 
 | 项 | 值 |
 |---|---:|
 | 容量基线 | 30 人天 |
-| 估算 | 6 SP / 5 人天 |
-| 容量占用 | 16.67% |
-| fix 缓冲 | 25 人天 / 83.33% |
+| 估算 | 8 SP / 6.5 人天 |
+| 容量占用 | 21.67% |
+| fix 缓冲 | 23.5 人天 / 78.33% |
 
 容量门禁通过：估算 5/30 人天，占用 16.67%，fix 缓冲 25 人天 / 83.33%。
 

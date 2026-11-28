@@ -80,7 +80,8 @@ def _configure_env() -> None:
 
     db_path = support / "music.db"
     os.environ.setdefault("DATABASE_URL", f"sqlite:///{db_path}")
-    os.environ.setdefault("S3_ENDPOINT_URL", "http://127.0.0.1:9000")
+    minio_port = 39052 if _is_frozen() else 9000
+    os.environ.setdefault("S3_ENDPOINT_URL", f"http://127.0.0.1:{minio_port}")
     os.environ.setdefault("S3_BUCKET_MUSIC", "soulking")
     os.environ.setdefault("S3_ACCESS_KEY_ID", "minioadmin")
     os.environ.setdefault("S3_SECRET_ACCESS_KEY", "minioadmin")
@@ -100,9 +101,9 @@ def _start_minio() -> None:
             "server",
             str(data_dir),
             "--address",
-            ":9000",
+            ":39052",
             "--console-address",
-            ":9001",
+            ":39053",
         ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
@@ -117,8 +118,8 @@ def _start_minio() -> None:
     signal.signal(signal.SIGTERM, _handle_term)
     signal.signal(signal.SIGINT, _handle_term)
 
-    if not _wait_tcp("127.0.0.1", 9000):
-        logging.error("MinIO 未在 9000 端口就绪，请查看 %s", _app_support() / "server.log")
+    if not _wait_tcp("127.0.0.1", 39052):
+        logging.error("MinIO 未在 39052 端口就绪，请查看 %s", _app_support() / "server.log")
         _stop_minio()
         sys.exit(1)
 
@@ -144,8 +145,8 @@ def main() -> None:
 
     from app.main import app as fastapi_app
 
-    webbrowser.open("http://127.0.0.1:8000/")
-    uvicorn.run(fastapi_app, host="127.0.0.1", port=8000, log_level="info")
+    webbrowser.open("http://127.0.0.1:39051/")
+    uvicorn.run(fastapi_app, host="127.0.0.1", port=39051, log_level="info")
 
 
 if __name__ == "__main__":

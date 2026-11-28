@@ -2,7 +2,7 @@
 purpose: 本地部署矩阵说明
 content: ProjectSoulKing 本地 SQLite + MinIO 环境启动方式
 created_at: 2026-08-04 00:00:00
-updated_at: 2026-08-04 00:00:00
+updated_at: 2026-10-08 00:00:00
 ---
 
 # Local Deploy
@@ -19,8 +19,8 @@ bash deploy/scripts/up.sh local sqlite-minio-managed
 
 访问：
 
-- 前台：`http://localhost:8000/`
-- 后台：`http://localhost:8000/admin`
-- 登录：`http://localhost:8000/login`
-- API Docs：`http://localhost:8000/docs`
-- 产品手册预览：`http://localhost:3001`
+- 前台：`http://localhost:39051/`
+- 后台：`http://localhost:39051/admin`
+- 登录：`http://localhost:39051/login`
+- API Docs：`http://localhost:39051/docs`
+- 产品手册预览：`http://localhost:39054`

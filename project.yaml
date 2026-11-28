@@ -113,7 +113,7 @@ ports:
   services:
     - name: app
       container_port: 8000
-      host_default: 8000
+      host_default: 39051
       env_var: APP_PORT
     - name: minio
       container_port: 9000

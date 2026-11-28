@@ -20,7 +20,7 @@ PROJECT_PRIVATE_CONFIG = MINIAPP / "project.private.config.json"
 README = MINIAPP / "README.md"
 PRODUCTION_BASE_URL = "https://example.invalid"
 DEVELOPMENT_BASE_URL = "http://127.0.0.1:8010"
-DEVELOPMENT_FALLBACKS = ["http://localhost:8010", "http://localhost:8000"]
+DEVELOPMENT_FALLBACKS = ["http://localhost:8010", "http://localhost:39051"]
 DEFAULT_STRATEGY = "auto"
 VALID_STRATEGIES = {"dev", "prod", "auto"}
 

@@ -2,7 +2,7 @@
 purpose: 部署矩阵入口
 content: ProjectSoulKing 本地、生产和产品手册站部署入口
 created_at: 2026-08-04 00:00:00
-updated_at: 2026-08-07 13:04:31
+updated_at: 2026-10-08 00:00:00
 ---
 
 # Deploy Matrix
@@ -44,7 +44,7 @@ bash deploy/scripts/down.sh prod
 
 local 和 prod 矩阵均包含 `docs-site` profile，默认挂载 `mintlify/` 并通过静态预览服务暴露：
 
-- 默认地址：`http://localhost:3001`
+- 默认地址：`http://localhost:39054`
 - 端口变量：`HOST_PORT_MINTLIFY_DOCS`
 - 源目录：`mintlify/`
 - 事实源：`releases/<version>/usage-docs/manifest.json`

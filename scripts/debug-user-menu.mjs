@@ -5,7 +5,7 @@ const page = await browser.newPage();
 const events = [];
 page.on("console", (msg) => events.push(`console:${msg.text()}`));
 
-await page.goto("http://127.0.0.1:8000/", { waitUntil: "networkidle" });
+await page.goto("http://127.0.0.1:39051/", { waitUntil: "networkidle" });
 await page.waitForTimeout(800);
 
 const before = await page.evaluate(() => ({

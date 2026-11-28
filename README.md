@@ -61,11 +61,11 @@ docker compose up --build
 
 5. Open frontend:
 
-`http://localhost:8000/`
+`http://localhost:39051/`
 
 6. Open API docs:
 
-`http://localhost:8000/docs`
+`http://localhost:39051/docs`
 
 ## MVP API Flow
 
@@ -110,7 +110,7 @@ python scripts/migrate_minio_to_soulking.py --delete-old-buckets   # 确认无�
 
 ## 故障排除
 
-- **`/admin` 连不上、进程启动失败**：请看终端日志。若为 `unable to open database file`，说明 SQLite 路径不可用。`.env` 里 `DATABASE_URL=sqlite:////data/music.db` **仅适合 Docker**（且需挂载 `./data:/data`）。在 **本机直接运行** `uvicorn` 时请改为 `DATABASE_URL=sqlite:///./data/music.db`（程序会自动创建父目录）。可先访问 `http://localhost:8000/health` 确认服务已起。
+- **`/admin` 连不上、进程启动失败**：请看终端日志。若为 `unable to open database file`，说明 SQLite 路径不可用。`.env` 里 `DATABASE_URL=sqlite:////data/music.db` **仅适合 Docker**（且需挂载 `./data:/data`）。在 **本机直接运行** `uvicorn` 时请改为 `DATABASE_URL=sqlite:///./data/music.db`，并使用 `uvicorn app.main:app --port 39051` 启动。可访问 `http://localhost:39051/health` 确认服务已起。
 - **对象存储连接失败**：先确认 ProjectMinio 已启动且 `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:9000/minio/health/live` 返回 `200`。Docker 运行应用时 `.env` 中应为 `S3_ENDPOINT_URL=http://host.docker.internal:9000`，并设置 `S3_PUBLIC_ENDPOINT_URL=http://127.0.0.1:9000`（供浏览器加载 presigned 头像/资源）。应用启动时会 **最多约 90 秒** 内重试连接 MinIO（可先起容器再起 MinIO）；若仍失败，日志会提示先启动 ProjectMinio。本机直接 `uvicorn` 时用 `http://127.0.0.1:9000`（可不设 `S3_PUBLIC_ENDPOINT_URL`）。
 - **头像 Network 显示已拦截、URL 含 `host.docker.internal`**：浏览器无法稳定访问该主机名。在 `.env` 增加 `S3_PUBLIC_ENDPOINT_URL=http://127.0.0.1:9000` 后重启应用，再刷新页面。
 
@@ -118,7 +118,7 @@ python scripts/migrate_minio_to_soulking.py --delete-old-buckets   # 确认无�
 
 - 除 `/login`、`POST /auth/login`、`GET /health` 与静态资源外，业务 API 须携带登录后的会话 Cookie。
 - 首次**空库**启动时，根据 `.env` 中的 `ADMIN_USERNAME` / `ADMIN_PASSWORD` 创建种子管理员（默认见 `.env.example`：`admin` / `Admin123!`）。密码须至少 8 位并含大小写、数字与特殊字符。
-- 打开 `http://localhost:8000/login` 登录；前台侧栏可改个人资料与密码；管理员可进入 `/admin` 并在 **用户管理** 中创建其他账号（不开放自助注册）。
+- 打开 `http://localhost:39051/login` 登录；前台侧栏可改个人资料与密码；管理员可进入 `/admin` 并在 **用户管理** 中创建其他账号（不开放自助注册）。
 - 升级已有数据库时，历史歌单会归属种子管理员账号。
 
 ## Notes

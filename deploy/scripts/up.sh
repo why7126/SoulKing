@@ -49,6 +49,6 @@ docker compose "${COMPOSE_ARGS[@]}" up -d --build
 
 HOST_PORT_APP="$(grep -E '^HOST_PORT_APP=' "${ENV_FILE}" | tail -1 | cut -d= -f2- || true)"
 HOST_PORT_MINTLIFY_DOCS="$(grep -E '^HOST_PORT_MINTLIFY_DOCS=' "${ENV_FILE}" | tail -1 | cut -d= -f2- || true)"
-echo "ProjectSoulKing app: http://localhost:${HOST_PORT_APP:-8000}"
-echo "ProjectSoulKing API docs: http://localhost:${HOST_PORT_APP:-8000}/docs"
-echo "ProjectSoulKing product manual preview: http://localhost:${HOST_PORT_MINTLIFY_DOCS:-3001}"
+echo "ProjectSoulKing app: http://localhost:${HOST_PORT_APP:-39051}"
+echo "ProjectSoulKing API docs: http://localhost:${HOST_PORT_APP:-39051}/docs"
+echo "ProjectSoulKing product manual preview: http://localhost:${HOST_PORT_MINTLIFY_DOCS:-39054}"
