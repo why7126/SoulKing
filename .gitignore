@@ -5,7 +5,8 @@
 scripts/build-images.env
 deploy/local/*.env
 deploy/prod/*.env
-.DS_Store
+*.DS_Store
+node_modules/
 data/
 minio-data/
 tmp/
