@@ -2223,7 +2223,10 @@ document.getElementById("profileAvatarInput")?.addEventListener("change", (e) =>
 });
 document.getElementById("passwordCloseBtn")?.addEventListener("click", closePasswordOverlay);
 document.getElementById("passwordCancelBtn")?.addEventListener("click", closePasswordOverlay);
-document.getElementById("passwordSaveBtn")?.addEventListener("click", () => savePassword().catch(() => {}));
+document.getElementById("changePasswordForm")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  savePassword().catch(() => {});
+});
 initPasswordToggles(document.getElementById("passwordOverlay"));
 els.frontUserAdminBtn?.addEventListener("click", (e) => {
   e.stopPropagation();
@@ -2323,8 +2326,8 @@ wireSearchFieldClear(
   () => loadSongs().catch((err) => showToast(`查询失败: ${err.message}`, "error")),
   () => updateFrontResetVisibility()
 );
-els.libraryKeywordInput?.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter") return;
+document.getElementById("librarySearchForm")?.addEventListener("submit", (event) => {
+  event.preventDefault();
   loadSongs().catch((err) => showToast(`查询失败: ${err.message}`, "error"));
 });
 wireSearchFieldClear(

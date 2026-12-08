@@ -147,20 +147,21 @@
 
               <div class="studio-library-controls">
                 <div class="studio-library-toolbar">
-                  <div class="studio-library-search-wrap">
+                  <form id="librarySearchForm" class="studio-library-search-wrap" role="search" aria-label="音乐库" autocomplete="off">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <circle cx="11" cy="11" r="7" />
                       <path d="m20 20-3.5-3.5" />
                     </svg>
                     <input
                       id="libraryKeywordInput"
+                      name="q"
                       type="search"
                       autocomplete="off"
                       placeholder="搜索歌曲 / 艺人 / 专辑 / 标签 / 文件名…"
                     />
                     <button type="button" id="libraryKeywordClearBtn" class="studio-search-clear hidden" aria-label="清空">✕</button>
                     <span class="studio-search-kbd">⌘K</span>
-                  </div>
+                  </form>
                   <div class="studio-library-toolbar-filters">
                     <button
                       type="button"
@@ -521,7 +522,7 @@
     </div>
 
     <div id="passwordOverlay" class="sk-self-service-overlay hidden">
-      <div class="sk-modal-card">
+      <form id="changePasswordForm" class="sk-modal-card" method="post">
         <div class="sk-modal-head">
           <h3 class="sk-modal-title">修改密码</h3>
           <button type="button" id="passwordCloseBtn" class="btn-studio-ghost sk-modal-close-btn" aria-label="关闭">×</button>
@@ -561,9 +562,9 @@
         </div>
         <div class="sk-modal-actions">
           <button type="button" id="passwordCancelBtn" class="btn-studio-secondary">取消</button>
-          <button type="button" id="passwordSaveBtn" class="btn-studio-primary" disabled>保存</button>
+          <button type="submit" id="passwordSaveBtn" class="btn-studio-primary" disabled>保存</button>
         </div>
-      </div>
+      </form>
     </div>
 
     <div id="logoutConfirmOverlay" class="sk-self-service-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="logoutConfirmTitle">
@@ -617,6 +618,6 @@
       </div>
     </div>
 
-    <script type="module" src="/static/frontend.js?v=49"></script>
+    <script type="module" src="/static/frontend.js?v=50"></script>
   </body>
 </html>
